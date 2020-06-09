@@ -137,9 +137,33 @@
   },
 }
 ```
-* test 6. admin add new Article and edit Post outside of synchronization protocol e.g from back-office
+* test 6. admin add new Article and edit Post outside of synchronization protocol e.g from back-office 
 ```
 articleRepository.save({id: '1', name: "Product"})
-postRepository.update({id: '1', name: "Product"})
+postRepository.update({id: '1', foo: "adminChange"})
 ```
- - run test project, change data by typeORM (logic in `AbstractSynchronizableEntity` should do all work) and call "/synchronization/pull", with query param lastPulledAt with timestamp from latest api call, expect changes data in object with watermellonDB format
+change data by typeORM (logic in `AbstractSynchronizableEntity` should do all work)
+ - run test project,  and call "/synchronization/pull", with query param lastPulledAt with timestamp from latest api call, expect changes data in object with watermellonDB format
+```
+{
+  changes: {
+    posts: {
+      created: [],
+      updated: [
+        {id: '1', foo: "adminChange"}
+      ],
+      deleted: [],
+    },
+   articles: {
+      created: [{id: '1', name: "Product"}],
+      updated: [],
+      deleted: [],
+    },
+   logs: {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+  },
+}
+```
