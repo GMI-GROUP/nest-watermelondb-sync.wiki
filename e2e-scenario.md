@@ -35,7 +35,8 @@
   changes: {
     posts: {
       created: [
-        {}, {}
+        {id: '1', foo: 'test'},
+        {id: '2', foo: 'test2'}
       ],
       updated: [],
       deleted: [],
@@ -47,7 +48,8 @@
     },
    logs: {
       created: [
-        {}, {}
+        {id: 1, text: "Login"}, 
+        {id: 2, text: "Logout"}
       ],
       updated: [],
       deleted: [],
@@ -135,3 +137,9 @@
   },
 }
 ```
+* test 6. admin add new Article and edit Post outside of synchronization protocol e.g from back-office
+```
+articleRepository.save({id: '1', name: "Product"})
+postRepository.update({id: '1', name: "Product"})
+```
+ - run test project, change data by typeORM (logic in `AbstractSynchronizableEntity` should do all work) and call "/synchronization/pull", with query param lastPulledAt with timestamp from latest api call, expect changes data in object with watermellonDB format
