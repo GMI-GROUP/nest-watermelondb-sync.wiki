@@ -51,8 +51,31 @@
       deleted: [],
     },
   },
-
 }
 ```
  expect 200 status code
 
+* test 3. - run test project, and call "/synchronization/init", expect data in object with watermellonDB format
+```
+{
+  changes: {
+    posts: {
+      created: [
+        {}, {}
+      ],
+      updated: [],
+      deleted: [],
+    },
+   articles: {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+   logs: {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+  },
+}
+```
