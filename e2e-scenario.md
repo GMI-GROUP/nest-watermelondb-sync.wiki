@@ -77,5 +77,31 @@
       deleted: [],
     },
   },
+  "lastPulledAt": 1591574768655
+}
+```
+
+* test 4. push changes - run test project, and call "/synchronization/push", expect data in object with watermellonDB format
+```
+{
+  changes: {
+    posts: {
+      created: [],
+      updated: [
+       {id: 1, foo: change}
+      ],
+      deleted: [],
+    },
+   articles: {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+   logs: {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+  },
 }
 ```
