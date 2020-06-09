@@ -3,13 +3,38 @@
   * Post as read and write
   * Article as read
   * Log as write
-* test 1. run test project, and call /synchronization/init expect empty object with watermellonDB format
+* test 1. run test project, and call "/synchronization/init", expect empty object with watermellonDB format
 
+```
+{
+  "changes": {
+    "posts": {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+   "articles": {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+   "logs": {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+  },
+  "lastPulledAt": 1591574768655
+}
+```
+* test 2 - run test project, and call "/synchronization/push", with new Posts and with new Logs
 ```
 {
   changes: {
     posts: {
-      created: [],
+      created: [
+        {}, {}
+      ],
       updated: [],
       deleted: [],
     },
@@ -19,10 +44,15 @@
       deleted: [],
     },
    logs: {
-      created: [],
+      created: [
+        {}, {}
+      ],
       updated: [],
       deleted: [],
     },
   },
+
 }
 ```
+ expect 200 status code
+
