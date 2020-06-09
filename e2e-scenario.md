@@ -63,7 +63,8 @@
   changes: {
     posts: {
       created: [
-        {}, {}
+        {id: '1', foo: 'test'},
+        {id: '2', foo: 'test2'}
       ],
       updated: [],
       deleted: [],
@@ -90,7 +91,34 @@
     posts: {
       created: [],
       updated: [
-       {id: 1, foo: change}
+        {id: '1', foo: change}
+      ],
+      deleted: [
+        '2'
+      ],
+    },
+   articles: {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+   logs: {
+      created: [],
+      updated: [],
+      deleted: [],
+    },
+  },
+}
+```
+
+* test 5. pull changes - run test project, and call "/synchronization/pull", with query param lastPulledAt with timestamp from latest init api call, expect changes data in object with watermellonDB format
+```
+{
+  changes: {
+    posts: {
+      created: [],
+      updated: [
+        {id: 1, foo: change}
       ],
       deleted: [],
     },
