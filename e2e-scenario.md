@@ -4,6 +4,7 @@
   * Article as read
   * Log as write
 * test 1. run test project, and call /synchronization/init expect empty object with watermellonDB format
+
 `
 {
   changes: {
